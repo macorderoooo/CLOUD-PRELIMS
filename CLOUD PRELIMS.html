@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bachelor of Science in Information Technology - Letran Calamba</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8B1A1A;
+            --secondary-color: #F2A900;
+            --dark-color: #1A1A1A;
+            --light-color: #F5F5F5;
+            --gray-color: #6C757D;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+            margin-right: 15px;
+        }
+
+        .school-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('bsit.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e09900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-color);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Program Highlights */
+        .program-highlights {
+            background-color: #f9f9f9;
+        }
+
+        .highlights-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .highlight-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Curriculum Section */
+        .curriculum-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .year-list {
+            list-style: none;
+        }
+
+        .year-list li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .year-list li::before {
+            content: '•';
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Faculty Section */
+        .faculty-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .faculty-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .faculty-image {
+            height: 250px;
+            background-color: #eee;
+            overflow: hidden;
+        }
+
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .faculty-card:hover .faculty-image img {
+            transform: scale(1.05);
+        }
+
+        .faculty-info {
+            padding: 1.5rem;
+        }
+
+        .faculty-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .faculty-info p {
+            color: var(--gray-color);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta .btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .author {
+            text-align: center;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .tab {
+                padding: 0.8rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="letran.jpg" alt="Letran Calamba Logo" class="logo">
+                    <div class="school-name">
+                        <div>Colegio de San Juan de Letran</div>
+                        <div>Calamba</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#about">About BSIT</a></li>
+                        <li><a href="#highlights">Program Highlights</a></li>
+                        <li><a href="#curriculum">Curriculum</a></li>
+                        <li><a href="#faculty">Faculty</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Bachelor of Science in Information Technology</h1>
+            <p>Shape the future with cutting-edge technology education at Colegio de San Juan de Letran Calamba. Develop the skills needed for the digital economy and become an innovator in the IT industry.</p>
+            <a href="#contact" class="btn">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About the Program</h2>
+            <p class="section-subtitle">The Bachelor of Science in Information Technology (BSIT) program at Letran Calamba prepares students for careers in the dynamic field of information technology.</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>The Bachelor of Science in Information Technology program at Colegio de San Juan de Letran Calamba is designed to equip students with the technical knowledge and skills needed to thrive in the rapidly evolving IT industry.</p>
+                    <p>Our program combines theoretical foundations with hands-on practical experience, ensuring graduates are ready to meet the demands of the digital workplace. Students learn programming, systems analysis, database management, networking, web development, and cybersecurity.</p>
+                    <p>With a focus on innovation and ethical practice, our BSIT program develops not just technical experts, but responsible IT professionals who can contribute meaningfully to society.</p>
+                </div>
+                <div class="about-image">
+                    <img src="bsit.jpg" alt="BSIT Program at Letran Calamba">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Highlights -->
+    <section id="highlights" class="program-highlights">
+        <div class="container">
+            <h2 class="section-title">Program Highlights</h2>
+            <p class="section-subtitle">Discover what makes our BSIT program stand out from the rest</p>
+            
+            <div class="highlights-container">
+                <div class="highlight-card">
+                    <div class="highlight-icon">💻</div>
+                    <h3>Industry-Relevant Curriculum</h3>
+                    <p>Our courses are regularly updated to reflect the latest trends and technologies in the IT industry, ensuring our graduates are always in demand.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">🤝</div>
+                    <h3>Industry Partnerships</h3>
+                    <p>We have established relationships with leading IT companies, providing students with internship opportunities and industry exposure.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">🏆</div>
+                    <h3>Competitive Advantage</h3>
+                    <p>Our graduates consistently perform well in certification exams and are highly sought after by employers in various sectors.</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="highlight-icon">🔬</div>
+                    <h3>Research Opportunities</h3>
+                    <p>Students have the chance to participate in research projects and develop innovative solutions to real-world problems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum">
+        <div class="container">
+            <h2 class="section-title">Curriculum</h2>
+            <p class="section-subtitle">Our comprehensive curriculum covers all essential areas of information technology</p>
+            
+            <div class="curriculum-tabs">
+                <div class="tab active" data-tab="first">First Year</div>
+                <div class="tab" data-tab="second">Second Year</div>
+                <div class="tab" data-tab="third">Third Year</div>
+                <div class="tab" data-tab="fourth">Fourth Year</div>
+            </div>
+            
+            <div class="tab-content active" id="first-year">
+                <h3>First Year Courses</h3>
+                <ul class="year-list">
+                    <li>Introduction to Computing</li>
+                    <li>Computer Programming 1</li>
+                    <li>Discrete Mathematics</li>
+                    <li>IT Fundamentals</li>
+                    <li>Mathematics in the Modern World</li>
+                    <li>Purposive Communication</li>
+                    <li>Understanding the Self</li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="second-year">
+                <h3>Second Year Courses</h3>
+                <ul class="year-list">
+                    <li>Data Structures and Algorithms</li>
+                    <li>Object-Oriented Programming</li>
+                    <li>Database Management Systems</li>
+                    <li>Web Development</li>
+                    <li>Networking Fundamentals</li>
+                    <li>Systems Analysis and Design</li>
+                    <li>Probability and Statistics</li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="third-year">
+                <h3>Third Year Courses</h3>
+                <ul class="year-list">
+                    <li>Mobile Application Development</li>
+                    <li>Information Assurance and Security</li>
+                    <li>Software Engineering</li>
+                    <li>Advanced Database Systems</li>
+                    <li>Human-Computer Interaction</li>
+                    <li>IT Project Management</li>
+                    <li>IT Elective 1</li>
+                </ul>
+            </div>
+            
+            <div class="tab-content" id="fourth-year">
+                <h3>Fourth Year Courses</h3>
+                <ul class="year-list">
+                    <li>Capstone Project</li>
+                    <li>IT Internship</li>
+                    <li>Emerging Technologies</li>
+                    <li>IT Elective 2</li>
+                    <li>IT Elective 3</li>
+                    <li>Professional Issues in IT</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty">
+        <div class="container">
+            <h2 class="section-title">Meet Our Faculty</h2>
+            <p class="section-subtitle">Learn from experienced professionals and academic experts</p>
+            
+            <div class="faculty-container">
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="prof1.jpg" alt="Dean Lorie Ferrera">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dean Lorie Ferrera</h3>
+                        <p>Program Head</p>
+                        <p>PhD in Computer Science</p>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="prof3.jpg" alt="Prof. Glodelyn Ocfemia">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Glodelyn Ocfemia</h3>
+                        <p>Database Specialist</p>
+                        <p>MS in Information Systems</p>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="prof2.jpg" alt="Prof. Lucita Cabral">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Lucita Cabral</h3>
+                        <p>Web Development Expert</p>
+                        <p>MS in Computer Science</p>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="prof4.jpg" alt="Prof. Omar Fernandez">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Prof. Omar Fernandez</h3>
+                        <p>Cybersecurity Specialist</p>
+                        <p>MS in Information Security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta">
+        <div class="container">
+            <h2>Ready to Start Your IT Journey?</h2>
+            <p>Join the Bachelor of Science in Information Technology program at Letran Calamba and unlock your potential in the digital world. Applications for the next academic year are now open.</p>
+            <a href="#" class="btn">Apply Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li>Colegio de San Juan de Letran - Calamba</li>
+                        <li>Bucal, Calamba City, Laguna</li>
+                        <li>Phone: (049) 123-4567</li>
+                        <li>Email: letran-calamba@letran.edu.ph</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#about">About BSIT</a></li>
+                        <li><a href="#highlights">Program Highlights</a></li>
+                        <li><a href="#curriculum">Curriculum</a></li>
+                        <li><a href="#faculty">Faculty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Colegio de San Juan de Letran Calamba. All rights reserved.</p>
+                <p class="author">Webpage created by Marco Angelo Cordero</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(`${tabId}-year`).classList.add('active');
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenu.addEventListener('click', () => {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Adjust nav display on window resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    nav.style.display = 'flex';
+                } else {
+                    nav.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
